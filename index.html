@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Logging out…</title>
+  <!-- เผื่อบาง browser บล็อก JS ให้มี meta refresh เป็น backup -->
+  <meta http-equiv="refresh" content="0;url=th.or.tceb.eventhop:/logout">
+  <script>
+    // พยายามเด้งกลับแอปทันที
+    window.onload = function () {
+      try { window.location.href = 'th.or.tceb.eventhop:/logout'; } catch(e){}
+      // ถ้าบางเครื่องบล็อก ให้ขึ้นปุ่มให้กด
+      setTimeout(function(){
+        document.getElementById('fallback').style.display = 'block';
+      }, 800);
+    };
+  </script>
+</head>
+<body style="font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:24px">
+  <h1>กำลังออกจากระบบ…</h1>
+  <p>กำลังพาคุณกลับไปยังแอป</p>
+  <p id="fallback" style="display:none">
+    ถ้าไม่เด้งอัตโนมัติ <a href="th.or.tceb.eventhop:/logout">แตะที่นี่เพื่อกลับเข้าแอป</a>
+  </p>
+</body>
+</html>
